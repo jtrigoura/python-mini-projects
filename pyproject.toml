@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mini-projects"
+version = "1.0.0"
+description = "Small Python programs: a zone diagram plotter and a rule-based query scorer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+query-complexity = "mini_projects.query_complexity:main"
+zone-plot = "mini_projects.zone_plot:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mini_projects"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
